@@ -4,7 +4,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const ROOT = path.resolve(__dirname, "..");
-const SITE = "https://toolspot.pages.dev";
+const SITE = "https://toolspot-jp.pages.dev";
 const ADS = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9836978328238476" crossorigin="anonymous"></script>';
 const tools = [
   { slug: "text-counter", name: "文字数カウント", category: "文章", icon: "文", lead: "文字数・空白を除いた文字数・行数・段落数・原稿用紙の枚数をまとめて確認できます。", desc: "入力した文章をブラウザー内で数えます。内容はサーバーに送信されません。", action: "文章を数える", fields: '<label for="source-text">文章</label><textarea id="source-text" rows="9" placeholder="ここに文章を入力してください"></textarea><div class="stats" aria-live="polite"><div><strong id="count-all">0</strong><span>文字（空白を含む）</span></div><div><strong id="count-no-space">0</strong><span>文字（空白を除く）</span></div><div><strong id="count-lines">0</strong><span>行</span></div><div><strong id="count-paragraphs">0</strong><span>段落</span></div><div><strong id="count-manuscript">0</strong><span>400字詰め原稿用紙</span></div></div>', script: `const input=document.querySelector('#source-text');const count=s=>window.Intl&&Intl.Segmenter?[...new Intl.Segmenter('ja',{granularity:'grapheme'}).segment(s)].length:Array.from(s).length;const stats=[['#count-all',s=>count(s)],['#count-no-space',s=>count(s.replace(/[\\s\\u3000]/g,''))],['#count-lines',s=>s? s.split(/\\r\\n|\\r|\\n/).length:0],['#count-paragraphs',s=>s.trim()?s.trim().split(/\\n[\\t \\u3000]*\\n+/).length:0],['#count-manuscript',s=>Math.ceil(count(s.replace(/[\\s\\u3000]/g,''))/400)]];function update(){stats.forEach(([sel,fn])=>document.querySelector(sel).textContent=fn(input.value).toLocaleString('ja-JP'));}input.addEventListener('input',update);` },

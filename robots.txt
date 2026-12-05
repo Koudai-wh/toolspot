@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://toolspot.pages.dev/sitemap.xml
+Sitemap: https://toolspot-jp.pages.dev/sitemap.xml
